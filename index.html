@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <main class="visualizer-system">
+
+            <div class="visualizer-section">
+                <div class="canvas-container">
+                    <canvas id="visualizer" class="visualizer-canvas"></canvas>
+                    <div class="canvas-overlay"></div>
+                </div>
+                
+
+                <div class="track-display">
+                    <div class="track-info" id="trackInfo">LOAD AUDIO FILE TO BEGIN</div>
+                    <div class="equalizer-display">
+                        <div class="eq-bar" id="eqBar1"></div>
+                        <div class="eq-bar" id="eqBar2"></div>
+                        <div class="eq-bar" id="eqBar3"></div>
+                        <div class="eq-bar" id="eqBar4"></div>
+                        <div class="eq-bar" id="eqBar5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                
+                <!-- File Upload Area -->
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content">
+                        <img src="icons8-upload.gif" alt="Upload" class="upload-gif">
+                        <div class="upload-text">Drag any sounds here whenever you want to see their visual form.</div>
+                        <div class="upload-subtext">Supports MP3, WAV, OGG formats</div>
+                    </div>
+                    <input type="file" id="audioFile" accept="audio/*" class="file-input">
+                </div>
+
+                <!-- Playlist Section -->
+                <div class="playlist-section">
+                    <div class="playlist-header">UPLOADED SONGS</div>
+                    <ul id="playlistList" class="playlist-list"></ul>
+                    <div class="playlist-hint">Tip: Click a song to play it</div>
+                </div>
+
+                <!-- Main Controls -->
+                <div class="main-controls">
+                    <!-- Play/Pause Button -->
+                    <button id="playPauseBtn" class="control-btn play-btn" disabled>
+                        <div class="btn-content">
+                            <span class="play-icon">▶</span>
+                            <span class="pause-icon" style="display: none;">⏸</span>
+                        </div>
+                    </button>
+
+                    <!-- Volume Control -->
+                    <div class="volume-container">
+                        <label class="control-label">VOLUME</label>
+                        <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+                        <div class="volume-display" id="volumeDisplay">70%</div>
+                    </div>
+
+                    <!-- Frequency Level -->
+                    <div class="frequency-meters">
+                        <div class="freq-meter">
+                            <div class="freq-bar" id="bassLevel"></div>
+                            <span class="freq-label">BASS</span>
+                        </div>
+                        <div class="freq-meter">
+                            <div class="freq-bar" id="midLevel"></div>
+                            <span class="freq-label">MID</span>
+                        </div>
+                        <div class="freq-meter">
+                            <div class="freq-bar" id="trebleLevel"></div>
+                            <span class="freq-label">TREBLE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EQ Controls -->
+                <div class="eq-controls">
+                    <div class="volume-container">
+                        <label class="control-label">BASS</label>
+                        <input type="range" id="bassSlider" class="volume-slider" min="-20" max="20" value="0">
+                        <div class="volume-display" id="bassDisplay">0 dB</div>
+                    </div>
+                    <div class="volume-container">
+                        <label class="control-label">MID</label>
+                        <input type="range" id="midSlider" class="volume-slider" min="-20" max="20" value="0">
+                        <div class="volume-display" id="midDisplay">0 dB</div>
+                    </div>
+                    <div class="volume-container">
+                        <label class="control-label">TREBLE</label>
+                        <input type="range" id="trebleSlider" class="volume-slider" min="-20" max="20" value="0">
+                        <div class="volume-display" id="trebleDisplay">0 dB</div>
+                    </div>
+                </div>
+
+                <!-- Visualization Modes -->
+                <div class="mode-controls">
+                    <div class="mode-label">VISUALIZATION MODE</div>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="bars">
+                            <div class="mode-led"></div>
+                            <span>FREQUENCY BARS</span>
+                        </button>
+                        <button class="mode-btn" data-mode="waveform">
+                            <div class="mode-led"></div>
+                            <span>WAVEFORM</span>
+                        </button>
+                        <button class="mode-btn" data-mode="circular">
+                            <div class="mode-led"></div>
+                            <span>CIRCULAR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress and Status bar -->
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-track">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">0:00</span>
+                            <span id="totalTime">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="status-indicators">
+                        <div class="status-item">
+                            <div class="status-led" id="audioStatus"></div>
+                            <span>AUDIO</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-led" id="visualStatus"></div>
+                            <span>VISUAL</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-led" id="peakStatus"></div>
+                            <span>PEAK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <audio id="defaultAudio" preload="auto" loop>
+            <source src="ncs.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
